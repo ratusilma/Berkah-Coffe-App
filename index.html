@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kasir Berkah Coffe- Full Features</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="no-print"><i class="fas fa-coffee"></i> Berkah Coffe</h1>
+
+        <div class="recap-card no-print">
+            <div class="recap-item">
+                <small>Pendapatan Hari Ini</small>
+                <h2 id="rekap-pendapatan">Rp 0</h2>
+            </div>
+            <div class="recap-item">
+                <small>Total Transaksi</small>
+                <h2 id="rekap-transaksi">0</h2>
+            </div>
+            <button id="btn-reset-rekap" onclick="resetHarian()"><i class="fas fa-sync-alt"></i> Reset Hari Baru</button>
+        </div>
+
+        <div class="card no-print">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="nama-pelanggan" placeholder="Masukkan nama pelanggan...">
+
+            <label>Cari & Pilih Menu</label>
+            <input type="text" id="cari-menu" placeholder="🔍 Ketik nama menu (misal: Latte)..." class="search-input">
+            
+            <div class="input-group">
+                <select id="pilih-kopi">
+                    <option value="" disabled selected>Pilih menu...</option>
+                    <option value="Americano" data-harga="20000">Americano - 20rb</option>
+                    <option value="Cafe Latte" data-harga="25000">Cafe Latte - 25rb</option>
+                    <option value="Cappuccino" data-harga="25000">Cappuccino - 25rb</option>
+                    <option value="Kopi Gula Aren" data-harga="18000">Kopi Gula Aren - 18rb</option>
+                    <option value="Matcha Latte" data-harga="28000">Matcha Latte - 28rb</option>
+                    <option value="Espresso" data-harga="15000">Espresso - 15rb</option>
+                    <option value="Ice Chocolate" data-harga="22000">Ice Chocolate - 22rb</option>
+                    <option value="Caramel Macchiato" data-harga="30000">Caramel Macchiato - 30rb</option>
+                    <option value="Nasi Goreng" data-harga="25000">Nasi Goreng - 25rb</option>
+                    <option value="Mie Goreng" data-harga="20000">Mie Goreng - 20rb</option>
+                    <option value="Pancake" data-harga="15000">Pancake - 15rb</option>
+                    <option value="Roti Bakar" data-harga="12000">Roti Bakar - 12rb</option>
+                    <option value="Salad Buah" data-harga="18000">Salad Buah - 18rb</option>
+                    <option value="Smoothie Mangga" data-harga="22000">Smoothie Mangga - 22rb</option>
+                    <option value="Jus Alpukat" data-harga="20000">Jus Alpukat - 20rb</option>
+                    <option value="Teh Tarik" data-harga="15000">Teh Tarik - 15rb</option>
+                </select>
+                <button id="btn-tambah-menu" title="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+            </div>
+
+            <div id="box-keranjang">
+                <p><strong>Daftar Menu:</strong> <span id="text-keranjang">Kosong</span></p>
+                <p><strong>Subtotal:</strong> Rp <span id="text-subtotal">0</span></p>
+            </div>
+
+            <button id="btn-simpan-antrean" class="btn-primary">Selesaikan & Simpan</button>
+        </div>
+
+        <div class="antrian-section">
+            <h3 class="no-print"><i class="fas fa-history"></i> Riwayat Hari Ini</h3>
+            <ul id="daftar-pesanan"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
